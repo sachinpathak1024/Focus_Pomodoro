@@ -41,7 +41,7 @@ from any app), and a command line (`focus-pomodoro toggle`). See [docs/SHORTCUTS
 ### Ubuntu / Debian (.deb)
 
 Download the latest `focus-pomodoro_<version>_amd64.deb` from the
-[Releases](https://github.com/OWNER/focus-pomodoro/releases) page, then:
+[Releases](https://github.com/sachinpathak1024/focus-pomodoro/releases) page, then:
 
 ```bash
 cp ~/Downloads/focus-pomodoro_*_amd64.deb /tmp/ && sudo apt install /tmp/focus-pomodoro_*_amd64.deb
