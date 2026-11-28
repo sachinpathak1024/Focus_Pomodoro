@@ -1,0 +1,47 @@
+{
+  "name": "focus-pomodoro",
+  "productName": "Focus Pomodoro",
+  "version": "1.0.0",
+  "description": "A tiny always-on-top Pomodoro timer with adjustable transparency, colours, tasks and stats.",
+  "main": "src/main.js",
+  "author": "Sachin",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "icon": "node scripts/make-icon.js",
+    "dist": "node scripts/make-icon.js && electron-builder --linux AppImage deb",
+    "dist:appimage": "node scripts/make-icon.js && electron-builder --linux AppImage"
+  },
+  "build": {
+    "appId": "com.focus.pomodoro",
+    "productName": "Focus Pomodoro",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "build/icon.png",
+      "category": "Utility",
+      "executableName": "focus-pomodoro",
+      "synopsis": "Tiny floating Pomodoro timer",
+      "maintainer": "Sachin <noreply@example.com>",
+      "syncDesktopName": true
+    },
+    "artifactName": "focus-pomodoro-${version}.${ext}"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "homepage": "https://github.com/focus-pomodoro/focus-pomodoro",
+  "desktopName": "focus-pomodoro.desktop"
+}

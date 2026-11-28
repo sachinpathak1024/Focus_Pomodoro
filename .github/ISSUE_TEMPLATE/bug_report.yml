@@ -1,0 +1,39 @@
+name: Bug report
+description: Something doesn't work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Lock the timer
+        2. Click another window
+        3. ...
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: "Run `focus-pomodoro --version`"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Distribution, desktop and session type (e.g. Ubuntu 24.04, GNOME, Wayland)
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: "Start the app from a terminal with `focus-pomodoro --verbose` and paste any errors."
+      render: text

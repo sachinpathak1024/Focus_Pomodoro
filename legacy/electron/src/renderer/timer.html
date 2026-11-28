@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>Focus Pomodoro</title>
+  <link rel="stylesheet" href="timer.css" />
+</head>
+<body>
+  <div id="card" class="hover-controls">
+    <div id="toolbar">
+      <div class="modes">
+        <button class="chip" data-mode="focus" title="Focus (1)">Focus</button>
+        <button class="chip" data-mode="short" title="Short break (2)">Short</button>
+        <button class="chip" data-mode="long" title="Long break (3)">Long</button>
+      </div>
+      <div class="wins">
+        <button id="btn-pin" class="ico" title="Always on top (T)">
+          <svg viewBox="0 0 24 24"><path d="M16 3l5 5-3 1-4 4 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 4-4z"/></svg>
+        </button>
+        <button id="btn-compact" class="ico" title="Mini / normal size (double-click time)">
+          <svg viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>
+        </button>
+        <button id="btn-settings" class="ico" title="Settings, tasks & stats (,)">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        </button>
+        <button id="btn-hide" class="ico" title="Hide to tray (Esc)">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+        </button>
+        <button id="btn-close" class="ico danger" title="Quit">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="main">
+      <div id="ring-wrap">
+        <svg id="ring" viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="track" cx="50" cy="50" r="45" />
+          <circle class="prog" id="prog" cx="50" cy="50" r="45" />
+        </svg>
+        <div id="center">
+          <div id="label">Focus</div>
+          <div id="time" title="Double-click: mini mode">25:00</div>
+          <div id="dots" title=""></div>
+        </div>
+      </div>
+      <div id="task" title="Click to manage tasks"></div>
+      <div id="controls">
+        <button id="btn-reset" class="ctl" title="Reset (R)">
+          <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+        <button id="btn-toggle" class="ctl big" title="Start / pause (Space)">
+          <svg id="ico-play" viewBox="0 0 24 24"><path class="fill" d="M7 4.5v15l13-7.5z"/></svg>
+          <svg id="ico-pause" viewBox="0 0 24 24" hidden><path class="fill" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+        </button>
+        <button id="btn-skip" class="ctl" title="Skip (S)">
+          <svg viewBox="0 0 24 24"><path class="fill" d="M5 5v14l10-7z"/><path d="M19 5v14"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="bar"><div id="bar-fill"></div></div>
+  </div>
+  <script src="shared.js"></script>
+  <script src="timer.js"></script>
+</body>
+</html>

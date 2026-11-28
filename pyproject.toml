@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "focus-pomodoro"
+dynamic = ["version"]
+description = "Glassy floating Pomodoro timer with a task tracker, planner, calendar, skills, notes and sticky board."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Focus Pomodoro contributors" }]
+requires-python = ">=3.10"
+dependencies = ["PyQt6>=6.5"]
+keywords = ["pomodoro", "timer", "productivity", "focus", "desktop", "pyqt6"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business :: Scheduling",
+    "Topic :: Utilities",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+focus-pomodoro = "focus_pomodoro.app:main"
+
+[project.urls]
+Homepage = "https://github.com/OWNER/focus-pomodoro"
+Issues = "https://github.com/OWNER/focus-pomodoro/issues"
+Changelog = "https://github.com/OWNER/focus-pomodoro/blob/main/CHANGELOG.md"
+
+[tool.setuptools.dynamic]
+version = { attr = "focus_pomodoro.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"focus_pomodoro.ui.assets" = ["*.png"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+src = ["src", "tests"]
+extend-exclude = ["legacy"]
+
+[tool.ruff.lint]
+# Errors, pyflakes, bugbear, import order, pyupgrade.
+select = ["E", "F", "W", "B", "I", "UP"]
+# The UI code deliberately keeps short widget set-up statements on one line.
+ignore = ["E701", "E702", "E731", "E741", "B023", "B008"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["focus_pomodoro"]
+
+[tool.ruff.lint.per-file-ignores]
+# Qt layout code reads better with long builder lines.
+"src/focus_pomodoro/ui/*" = ["E501"]

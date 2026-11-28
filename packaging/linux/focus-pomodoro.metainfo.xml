@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AppStream metadata: lets software centres (GNOME Software, Discover) show the app. -->
+<component type="desktop-application">
+  <id>focus-pomodoro</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Focus Pomodoro</name>
+  <summary>Glassy floating Pomodoro timer with tasks, planner and notes</summary>
+  <description>
+    <p>
+      A see-through, always-on-top Pomodoro timer for the desktop with adjustable transparency, a glass look,
+      a circular shape and a click lock, plus a main window with a task tracker, weekly planner, calendar,
+      skills tracker, notes with a whiteboard, a sticky board and statistics. Everything stays on your computer.
+    </p>
+  </description>
+  <launchable type="desktop-id">focus-pomodoro.desktop</launchable>
+  <provides><binary>focus-pomodoro</binary></provides>
+  <categories><category>Utility</category><category>Office</category></categories>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="3.0.0" date="2026-11-27"/>
+  </releases>
+</component>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#16161b" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.png" />
+  <title>Focus Pomodoro</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <nav>
+    <div class="brand"><img src="icon.png" alt="" /> Focus Pomodoro</div>
+    <button data-tab="timer">⏱ Timer</button>
+    <button data-tab="look">🎨 Appearance</button>
+    <button data-tab="tasks">✅ Tasks</button>
+    <button data-tab="stats">📊 Statistics</button>
+    <button data-tab="about">⌨ Shortcuts & data</button>
+  </nav>
+
+  <main>
+    <div id="conn" class="conn" hidden>⚠ Can’t reach the Pomodoro server. Is <code>docker compose up -d</code> running?</div>
+    <!-- ================= TIMER ================= -->
+    <section id="tab-timer">
+      <h1>Timer</h1>
+      <div class="grid">
+        <label>Focus length <span><input type="number" min="1" max="180" data-k="focusMin" /> min</span></label>
+        <label>Short break <span><input type="number" min="1" max="60" data-k="shortMin" /> min</span></label>
+        <label>Long break <span><input type="number" min="1" max="90" data-k="longMin" /> min</span></label>
+        <label>Long break after <span><input type="number" min="1" max="12" data-k="longEvery" /> focus sessions</span></label>
+        <label>Daily goal <span><input type="number" min="1" max="40" data-k="dailyGoal" /> pomodoros</span></label>
+      </div>
+      <div class="presets">
+        Quick presets:
+        <button class="btn" data-preset="25,5,15,4">Classic 25/5</button>
+        <button class="btn" data-preset="50,10,20,3">Deep 50/10</button>
+        <button class="btn" data-preset="15,3,10,4">Sprint 15/3</button>
+        <button class="btn" data-preset="90,20,30,2">Ultradian 90/20</button>
+      </div>
+
+      <h2>Flow</h2>
+      <label class="switch"><input type="checkbox" data-k="autoStartBreaks" /> Auto-start breaks</label>
+      <label class="switch"><input type="checkbox" data-k="autoStartFocus" /> Auto-start focus after a break</label>
+
+      <h2>Sound & notifications</h2>
+      <div class="grid">
+        <label>Alarm sound
+          <span><select data-k="sound">
+            <option value="bell">Bell</option><option value="chime">Chime</option><option value="digital">Digital</option>
+            <option value="soft">Soft</option><option value="gong">Gong</option><option value="none">None</option>
+          </select> <button class="btn" id="test-sound">▶ Test</button></span>
+        </label>
+        <label>Volume <span><input type="range" min="0" max="100" data-k="volume" /> <output data-o="volume"></output>%</span></label>
+      </div>
+      <label class="switch"><input type="checkbox" data-k="tickDuringFocus" /> Ticking sound during focus</label>
+      <label class="switch"><input type="checkbox" data-k="notifications" /> Desktop notifications</label>
+    </section>
+
+    <!-- ================= APPEARANCE ================= -->
+    <section id="tab-look">
+      <h1>Appearance</h1>
+      <p class="hint">Changes apply live to the floating timer.</p>
+
+      <h2>Theme</h2>
+      <div id="themes" class="themes"></div>
+
+      <h2>Colours</h2>
+      <div class="colors">
+        <label><input type="color" data-k="bg" /> Background</label>
+        <label><input type="color" data-k="text" /> Text</label>
+        <label><input type="color" data-k="focusColor" /> Focus</label>
+        <label><input type="color" data-k="shortColor" /> Short break</label>
+        <label><input type="color" data-k="longColor" /> Long break</label>
+      </div>
+
+      <h2>Window</h2>
+      <div class="grid">
+        <label>Background opacity <span><input type="range" min="0" max="100" data-k="opacity" /> <output data-o="opacity"></output>%</span></label>
+        <label>Corner roundness <span><input type="range" min="0" max="40" data-k="radius" /> <output data-o="radius"></output>px</span></label>
+        <label>Font
+          <span><select data-k="font">
+            <option value="system">System</option><option value="mono">Monospace</option>
+            <option value="rounded">Rounded</option><option value="serif">Serif</option>
+          </select></span>
+        </label>
+        <label>Size
+          <span>
+            <button class="btn" data-size="170,64">Mini</button>
+            <button class="btn" data-size="200,210">Small</button>
+            <button class="btn" data-size="240,260">Medium</button>
+            <button class="btn" data-size="320,350">Large</button>
+          </span>
+        </label>
+      </div>
+      <p class="hint">Tip: drag the corner of the preview, or the edges of the floating window, to any size. The layout adapts all the way down to a small strip showing only the time.</p>
+      <label class="switch"><input type="checkbox" data-k="glass" /> Glass look (frosted sheen and edges)</label>
+      <label class="switch"><input type="checkbox" data-k="hideControlsUntilHover" /> Hide toolbar until mouse hovers</label>
+
+      <h2>Show on timer</h2>
+      <label class="switch"><input type="checkbox" data-k="showRing" /> Progress ring</label>
+      <label class="switch"><input type="checkbox" data-k="showLabel" /> Mode label</label>
+      <label class="switch"><input type="checkbox" data-k="showDots" /> Session dots</label>
+      <label class="switch"><input type="checkbox" data-k="showTask" /> Current task</label>
+
+      <div class="row"><button class="btn danger" id="reset-settings">Restore all default settings</button></div>
+    </section>
+
+    <!-- ================= TASKS ================= -->
+    <section id="tab-tasks">
+      <h1>Tasks</h1>
+      <form id="task-form" class="task-form">
+        <input id="task-title" placeholder="What are you working on?" maxlength="120" autocomplete="off" />
+        <label class="est">🍅 <input id="task-est" type="number" min="1" max="20" value="1" /></label>
+        <button class="btn primary" type="submit">Add</button>
+      </form>
+      <p class="hint">Click a task to make it active — completed focus sessions are counted against it.</p>
+      <ul id="task-list" class="tasks"></ul>
+      <div class="row space">
+        <span id="task-summary" class="hint"></span>
+        <button class="btn" id="clear-done">Clear finished</button>
+      </div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <section id="tab-stats">
+      <h1>Statistics</h1>
+      <div class="cards">
+        <div class="card"><b id="st-today">0</b><span>pomodoros today</span><div class="goal"><i id="st-goal"></i></div></div>
+        <div class="card"><b id="st-today-min">0m</b><span>focused today</span></div>
+        <div class="card"><b id="st-streak">0</b><span>day streak</span></div>
+        <div class="card"><b id="st-week">0</b><span>this week</span></div>
+        <div class="card"><b id="st-total">0</b><span>all time</span></div>
+        <div class="card"><b id="st-total-h">0h</b><span>total focus</span></div>
+      </div>
+      <h2>Last 14 days</h2>
+      <div id="chart" class="chart"></div>
+      <h2>Recent sessions</h2>
+      <ul id="recent" class="recent"></ul>
+      <div class="row"><button class="btn danger" id="clear-history">Clear history</button></div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="tab-about">
+      <h1>Shortcuts</h1>
+      <h2>Keyboard (main page or floating timer)</h2>
+      <table class="keys">
+        <tr><td><kbd>Space</kbd></td><td>Start / pause</td></tr>
+        <tr><td><kbd>R</kbd> / <kbd>S</kbd></td><td>Reset / skip</td></tr>
+        <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>Focus / short / long break</td></tr>
+        <tr><td><kbd>M</kbd> or double-click time</td><td>Toggle mini size</td></tr>
+        <tr><td><kbd>P</kbd></td><td>Pop out / close the floating timer</td></tr>
+                <tr><td><kbd>L</kbd></td><td>Lock / unlock the floating timer (clicks do nothing while locked)</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Close the floating timer</td></tr>
+      </table>
+      <h1>Desktop widget app</h1>
+      <p class="hint">A real see-through, always-on-top, resizable timer for your desktop. Install it once, then open <b>Focus Pomodoro</b> from your app launcher:</p>
+      <pre class="code">./desktop/install.sh</pre>
+      <p class="hint">On the widget: drag to move. Drag the edges or corner to resize. Mouse wheel changes opacity, Ctrl + wheel changes size. Right-click for themes, sizes, always on top and more.</p>
+      <h1>Data</h1>
+      <p class="hint">Everything is saved by the Pomodoro server in a Docker volume, so the browser and the desktop widget always show the same timer, tasks and stats.</p>
+      <div class="row">
+        <button class="btn" id="export">Export backup (.json)</button>
+        <label class="btn">Import backup<input type="file" id="import" accept="application/json" hidden /></label>
+      </div>
+    </section>
+  </main>
+  <aside>
+    <h2>Live timer</h2>
+    <div class="stage"><div id="preview"><iframe id="preview-frame" src="view.html" title="Timer"></iframe></div></div>
+    <button class="btn primary" id="pop-btn">⧉ Pop out floating timer</button>
+    <p class="hint">The pop-out stays on top of your other apps (Chrome, Edge or Brave). Hover it to get an opacity slider and size buttons, or use the mouse wheel for opacity and Ctrl + wheel for size.</p>
+    <p class="hint"><b>For a truly see-through timer</b>, install the <b>desktop widget app</b> (see “Shortcuts &amp; data”). It stays in sync with this page.</p>
+  </aside>
+  <script src="store.js"></script>
+  <script src="shared.js"></script>
+  <script src="timer.js"></script>
+  <script src="panel.js"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
