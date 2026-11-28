@@ -42,7 +42,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: ./packaging/deb/build-deb.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: focus-pomodoro-deb
           path: dist/*.deb
