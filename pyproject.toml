@@ -30,9 +30,9 @@ dev = ["pytest>=8", "ruff>=0.6"]
 focus-pomodoro = "focus_pomodoro.app:main"
 
 [project.urls]
-Homepage = "https://github.com/OWNER/focus-pomodoro"
-Issues = "https://github.com/OWNER/focus-pomodoro/issues"
-Changelog = "https://github.com/OWNER/focus-pomodoro/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/sachinpathak1024/Focus_Pomodoro"
+Issues = "https://github.com/sachinpathak1024/Focus_Pomodoro/issues"
+Changelog = "https://github.com/sachinpathak1024/Focus_Pomodoro/blob/main/CHANGELOG.md"
 
 [tool.setuptools.dynamic]
 version = { attr = "focus_pomodoro.__version__" }

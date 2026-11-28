@@ -15,8 +15,8 @@ Thanks for helping! Bug reports, ideas, docs and code are all welcome. Please fo
 You need Linux, Python 3.10+ and `git`.
 
 ```bash
-git clone https://github.com/OWNER/focus-pomodoro.git
-cd focus-pomodoro
+git clone https://github.com/sachinpathak1024/Focus_Pomodoro.git
+cd Focus_Pomodoro
 make venv            # creates .venv with the app (editable) + pytest + ruff
 make run-sandbox     # runs from source with throwaway data in ./.sandbox
 ```

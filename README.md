@@ -41,7 +41,7 @@ from any app), and a command line (`focus-pomodoro toggle`). See [docs/SHORTCUTS
 ### Ubuntu / Debian (.deb)
 
 Download the latest `focus-pomodoro_<version>_amd64.deb` from the
-[Releases](https://github.com/sachinpathak1024/focus-pomodoro/releases) page, then:
+[Releases](https://github.com/sachinpathak1024/Focus_Pomodoro/releases) page, then:
 
 ```bash
 cp ~/Downloads/focus-pomodoro_*_amd64.deb /tmp/ && sudo apt install /tmp/focus-pomodoro_*_amd64.deb
@@ -56,7 +56,7 @@ Open **Focus Pomodoro** from your app launcher. Uninstall with `sudo apt remove 
 ### With pipx (any Linux distribution)
 
 ```bash
-pipx install git+https://github.com/OWNER/focus-pomodoro.git
+pipx install git+https://github.com/sachinpathak1024/Focus_Pomodoro.git
 focus-pomodoro
 ```
 
@@ -65,7 +65,7 @@ You may need your distribution's Qt XCB libraries (on Debian/Ubuntu: `libxcb-cur
 ### From source
 
 ```bash
-git clone https://github.com/OWNER/focus-pomodoro.git && cd focus-pomodoro
+git clone https://github.com/sachinpathak1024/Focus_Pomodoro.git && cd Focus_Pomodoro
 make venv && make run          # or: make deb && make install   to build and install the .deb
 ```
 
@@ -110,7 +110,7 @@ Bind these to keys on any desktop.
 - **I see an old version after updating:** quit from the tray icon (🍅 → Quit) and open it again.
 - **No sound:** install `pulseaudio-utils` or `pipewire-bin`, and check *Timer → Volume*.
 - **Something else:** run `focus-pomodoro --verbose` in a terminal and
-  [open an issue](https://github.com/OWNER/focus-pomodoro/issues/new/choose) with the output.
+  [open an issue](https://github.com/sachinpathak1024/Focus_Pomodoro/issues/new/choose) with the output.
 
 ## Contributing
 

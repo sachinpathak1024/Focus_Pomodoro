@@ -61,7 +61,7 @@ Depends: python3 (>= 3.10), libxcb-cursor0, libxkbcommon-x11-0, libxcb-icccm4, l
 Recommends: libnotify-bin, pulseaudio-utils | pipewire-bin
 Section: utils
 Priority: optional
-Homepage: https://github.com/OWNER/focus-pomodoro
+Homepage: https://github.com/sachinpathak1024/Focus_Pomodoro
 Description: Glassy floating Pomodoro timer with tasks, planner and notes
  A see-through, always-on-top, resizable Pomodoro timer for the desktop with
  adjustable transparency, a glass look, a circular shape and a click lock,

@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
   - name: Security issue
-    url: https://github.com/OWNER/focus-pomodoro/security/advisories/new
+    url: https://github.com/sachinpathak1024/Focus_Pomodoro/security/advisories/new
     about: Please report security problems privately (see SECURITY.md).
