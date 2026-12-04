@@ -21,7 +21,7 @@ jobs:
           v=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' src/focus_pomodoro/__init__.py)
           test "v$v" = "${GITHUB_REF_NAME}" || { echo "Tag ${GITHUB_REF_NAME} != version $v"; exit 1; }
       - run: ./packaging/deb/build-deb.sh
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: dist/*.deb
           generate_release_notes: true
